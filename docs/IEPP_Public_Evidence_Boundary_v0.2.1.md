@@ -56,6 +56,13 @@ These omissions do not convert unknown results into positive claims. If a public
 mechanisms, the mechanism and evidence needed to evaluate that claim must be disclosed or the claim must remain
 explicitly unsupported.
 
+## Pre-publication review
+
+New technical disclosures, including draft branches, pull requests, issue attachments, release assets, and external
+publications, require a pre-publication review. Until cleared, unpublished research materials remain in restricted working
+storage. This does not change existing public records, licensing, research claims, or reproducibility obligations.
+Previously disclosed results and limitations remain preserved.
+
 ## Reporting rule
 
 Every result must state the implementation, platform, attacker capability, trial or state-space budget, evidence
