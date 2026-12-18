@@ -16,9 +16,7 @@ Implemented primitives:
 - append-only hash-chained audit events and signed checkpoints;
 - authorized key migration and split-view checkpoint detection.
 
-IEPP proves only the protocol claim under its trust assumptions. It does not
-prove consciousness, personhood, metaphysical identity, or which exact clone
-is the “original” without canonical registry policy.
+This reference checks continuity under one registry policy. Policy selects an accepted successor; it cannot identify an original. Distinct records need not imply distinct agents, and identical records cannot distinguish their producers.
 
 ## Run the validation
 

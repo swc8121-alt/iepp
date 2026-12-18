@@ -3,6 +3,10 @@
 Status: reproducible L1 software experiment; not a production security claim  
 Date: 2026-08-28; A3 integration update: 2026-09-06
 
+## Interpretation for current readers
+
+This dated report measures acceptance, not agent identification. Record the shared predecessor, first observable difference (if any), and registry outcome separately. A losing candidate is not necessarily unauthorized. The [later two-VM A3 batch](../experiments/a3-virtualbox-2026-10-27/README.md) is separate evidence, not a rerun of the loopback test.
+
 ## Controlling result
 
 The reference implementation supports a narrow, registry-relative claim:
@@ -121,7 +125,7 @@ checkpoints are mandatory.
 
 ## Interpretation
 
-Runtime entropy contributes fork divergence but does not choose the canonical branch. Canonicality comes from the
+Runtime entropy can contribute to observable divergence but does not choose the canonical branch. Canonicality comes from the
 registry and policy. Claims must identify their evidence level:
 
 - L1: software key/state, declared software entropy, single registry;
@@ -135,7 +139,7 @@ This v0.2 implementation and its results are L1 unless a test explicitly states 
 
 - publish an independently reviewable integration profile for cryptographic verification and durable storage without
   exposing deployment credentials or operational recovery controls;
-- execute real process-kill, filesystem, disk-fault, and documented 2-VM VirtualBox snapshot/restore tests;
+- test process-kill, filesystem and disk faults; independently reproduce the later two-VM observations;
 - implement and test multi-registry checkpoint gossip/quorum;
 - inject process crashes, disk faults, packet loss, partitions, and recovery events;
 - define TPM/TEE/PUF evidence profiles;

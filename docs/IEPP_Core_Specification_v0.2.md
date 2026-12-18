@@ -12,6 +12,10 @@ evidence is the next accepted continuation of that canonical lineage.
 The result is policy-relative. IEPP does not determine consciousness, personhood, metaphysical originality, or
 canonicality without a registry and selection policy.
 
+### Reading two histories (informative)
+
+Compare authenticated transitions from a shared predecessor. Identify the first differing step and field, controlling for challenge, payload, policy and key changes. If no difference is visible in the compared prefix, report "indistinguishable over this prefix", not "same agent". Missing records mean insufficient evidence. These observations do not change acceptance rules or establish which runtime produced a record.
+
 ## 2. Transition
 
 The prover commits to runtime entropy rather than revealing the raw bytes.
@@ -57,8 +61,8 @@ recovery authority are implementation and operational concerns outside this publ
 ## 4. Canonical fork policy
 
 When multiple valid successors race from the same head, exactly one may win the atomic registry update. Other
-successors are validly signed branches but are not canonical continuations. Entropy makes branches diverge; it does
-not choose the winner.
+successors are validly signed branches but are not canonical continuations. Different entropy commitments can distinguish candidate records;
+they neither guarantee divergence nor select the accepted transition.
 
 ## 5. Audit and equivocation
 

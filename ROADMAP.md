@@ -9,7 +9,8 @@ Status: In progress
 - define terms, roles, state machine, and non-claims;
 - specify canonical single-successor acceptance;
 - define verification outcomes and evidence levels;
-- separate protocol measurement from governance.
+- separate protocol measurement from governance;
+- report when execution records first differ, holding other inputs fixed, independently of the registry decision.
 
 Exit criterion: reviewers can state exactly what IEPP verifies and what it does not.
 
@@ -34,8 +35,7 @@ Status: In progress
 - machine-readable result manifests.
 
 Current evidence: an L1 in-memory core, durable compare-and-swap component, machine-readable manifests, a signed
-HTTP safe-resume loopback race, and bounded F00-F12 single-host observations exist. Full crash-consistent integration,
-physical 2-VM execution, and independent reproduction remain open.
+HTTP safe-resume loopback race, and bounded F00-F12 single-host observations exist. Full crash-consistent integration and independent reproduction remain open.
 
 Exit criterion: clean installation and repeatable tests on at least two independent environments.
 
@@ -50,8 +50,7 @@ Status: In progress
 - authorized migration versus unauthorized clone.
 
 Current evidence: the signed HTTP-registry loopback harness covers two same-credential successor races (fresh
-post-restore challenges and a shared pre-restore challenge). The documented VirtualBox 2-VM run, rollback-resistant
-challenge storage, and hostile-runtime tests remain open.
+post-restore challenges and a shared pre-restore challenge). A separate [two-VM run](experiments/a3-virtualbox-2026-10-27/README.md) recorded 22 trials at L1. Rollback-resistant challenge storage and hostile-runtime tests remain open.
 
 Exit criterion: limitations and detection behavior are documented for every attack class.
 

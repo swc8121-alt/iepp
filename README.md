@@ -1,6 +1,6 @@
 # IEPP — Individual Entity Proof Protocol
 
-**Policy-relative canonical continuation for copyable AI agents and digital entities**
+**Execution continuity and evidence for distinguishing AI agent runs**
 
 IEPP is an early-stage research protocol exploring how a verifier can determine whether an enrolled digital entity remains on an accepted execution lineage over time.
 
@@ -42,9 +42,12 @@ For the shortest professional path through the current work:
 
 AI agents, avatars, robots, and long-running software entities can be copied, snapshotted, rolled back, migrated, and forked. Static identifiers, keys, model weights, or architecture can authenticate a credential or structure, but they do not by themselves describe whether one execution remained the accepted continuation of an earlier execution.
 
-IEPP asks:
+IEPP asks two questions:
 
-> Is this entity presenting a valid continuation of its previously accepted execution lineage?
+1. **Continuity:** Does this transition extend the accepted lineage under the stated policy and registry view?
+2. **Distinguishability:** After two runs start from the same state, when do their authenticated histories first differ, and which inputs explain the difference?
+
+Only the first is the current L1 acceptance claim. The second is a research question. Different challenges alone can produce different records for one agent. Identical evidence cannot distinguish two runs. A policy-authorized migration may change the runtime while preserving continuity. Neither question asks which copy came first historically.
 
 ## What IEPP does
 
@@ -67,9 +70,9 @@ IEPP does not by itself:
 - select a canonical branch without registry or governance policy;
 - replace signatures, FIDO-style authentication, TPM/TEE/PUF attestation, or provenance systems;
 - guarantee security after complete compromise of every trust anchor;
-- identify the canonical clone from output statistics alone.
+- infer unauthorized copying from a difference between two records.
 
-Runtime entropy helps independently executing forks diverge. **Entropy alone does not choose which branch is canonical.**
+Different runtime entropy commitments can distinguish otherwise matched records. Repeated or copied inputs may leave them indistinguishable. **Entropy alone does not choose which branch is canonical.**
 The L1 control path is challenge freshness, predecessor agreement, authenticated evidence, and atomic head replacement. Entropy commitments are declared policy and audit hooks.
 
 ## Architecture
@@ -119,7 +122,7 @@ Platform Trust
 |---|---:|---|
 | Fork divergence | 100% in 100 runs | Forks diverged immediately in the tested simulation |
 | Simulated attacker success | 0 / 50,000 | No success under the implemented attacker models; not a proof |
-| Statistical original/fork separation | Not achieved | Statistics did not identify the canonical clone |
+| Statistical original/fork separation | Not achieved | The historical test did not reliably separate original and fork samples |
 | Canonical lineage separation | 100% / 0% in reported runs | Registry-relative lineage checking distinguished accepted and non-accepted branches |
 | Large uniqueness tests | 0 collisions in reported runs | Empirical collision observation, not a replacement for cryptographic bounds |
 | v0.2 valid transitions | 50,000 / 50,000 accepted | In-memory Ed25519 reference core under the declared L1 model |
@@ -133,7 +136,7 @@ Platform Trust
 | Entropy-field ablation | 0 replay false accepts / 10,000; 0 double accepts / 1,000 races | Removing entropy fields did not change the tested serialization outcomes |
 | A3 two-VM harness | 22 / 22 trials; 8 / 8 overlapping races with one accept | Snapshot/restore orchestration and single-registry semantics; unsigned guests and no hardware/originality claim |
 
-The most important negative result is preserved: statistical similarity metrics were insufficient for original-versus-fork discrimination. Canonical lineage verification is therefore the governing mechanism; statistical continuity remains an anomaly signal.
+The historical statistical test did not reliably distinguish original and fork samples. Current acceptance depends on registry policy. Record differences must be evaluated separately from acceptance.
 
 ## Quick start
 

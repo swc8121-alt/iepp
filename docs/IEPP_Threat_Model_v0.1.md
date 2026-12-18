@@ -6,7 +6,7 @@ Status: Working Draft
 
 Can an adversary cause a verifier to accept a replayed, rolled-back, or non-canonical fork as the next valid continuation of an enrolled entity's canonical execution lineage?
 
-This threat model separates empirical divergence, authenticated evidence, canonical selection, and host/platform trust. Immediate fork divergence is useful evidence, but it is not by itself proof that one branch is the original.
+This threat model separates empirical divergence, authenticated evidence, canonical selection, and host/platform trust. Evaluate record differences, registry decisions and evidence of unauthorized use separately. Include a copy with the current key and state submitting first, a legitimate recovery or migration, repeated delivery of one record, and two executions with identical evidence. A copy may win; a legitimate move may change evidence; identical records alone cannot separate retries from distinct executions.
 
 ## 2. Protected assets
 
@@ -34,7 +34,7 @@ Every evaluation must declare which assumptions hold:
 |---|---|---|---|
 | Network | Observe, delay, reorder, replay, substitute | Reject replay and substitution | Bounded L1 tests completed |
 | Software clone | Copy application and visible configuration | Cannot silently advance canonical lineage | Bounded single-registry tests completed |
-| Snapshot | Copy VM memory and disk at step `t` | At most one successor accepted; conflict recorded | Simulated storage cases completed; real VM test required |
+| Snapshot | Copy VM memory and disk at step `t` | At most one successor accepted; conflict recorded | [Two-VM A3 observations](../experiments/a3-virtualbox-2026-10-27/README.md), L1 only |
 | Rollback | Restore prover or registry state | Reject stale predecessor; expose whole-store rollback externally | In-memory and storage-component tests completed; full-store rollback not locally detected |
 | Entropy | Bias, repeat, suppress, or predict entropy | Detect degradation or bound the claim | Minimum profile undefined |
 | Host administrator | Inspect or modify process, RNG, clock, storage | Security limited by declared level | Not defended at L1 |
@@ -112,7 +112,7 @@ Experimental reports must include:
 - negative controls and failed hypotheses;
 - distinction between empirical attack failure and a security proof.
 
-The existing statistical clone-separation failure is a required negative result: output-distribution similarity did not identify the canonical clone. Canonical lineage verification, not statistical resemblance, is the governing mechanism for fork acceptance.
+The existing statistical clone-separation failure is a required negative result: output-distribution similarity did not reliably separate original and fork samples. Canonical lineage verification, not statistical resemblance, is the governing mechanism for fork acceptance.
 
 For durable implementations, reports must also distinguish `CONTINUITY_ACCEPTED`, `ALREADY_COMMITTED`, and
 `OUTCOME_UNKNOWN`. A successful evidence check without a confirmed canonical commit is not an accepted transition.
