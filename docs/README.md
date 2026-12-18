@@ -4,6 +4,8 @@ This directory is the current technical source of truth. Root-level whitepapers 
 
 Readers encountering IEPP for the first time should begin with [`IEPP_Research_Evolution.md`](IEPP_Research_Evolution.md). It identifies which early hypotheses were supported, which failed, and how the current registry-relative canonical-continuation question emerged.
 
+Read the Core for continuity decisions and the threat model for evidence that can distinguish execution histories. Do not infer agent identity or unauthorized copying from different commitments alone.
+
 ## Current normative-direction drafts
 
 1. [`IEPP_Core_Specification_v0.2.md`](IEPP_Core_Specification_v0.2.md)  

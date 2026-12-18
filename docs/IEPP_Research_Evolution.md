@@ -8,6 +8,8 @@ IEPP currently asks:
 
 > Under an explicit policy and registry view, does authenticated evidence advance the previously accepted execution lineage by one canonical transition?
 
+A separate research question concerns evidence: starting from the same state, at which step can two execution histories be told apart? A difference in the histories is not an attribution of either to a particular agent or an authorization decision.
+
 This is not a test of consciousness, personhood, physical uniqueness, or metaphysical originality. It is also not a statistical classifier for deciding which of two copies is the “real” original.
 
 ## Development of the problem formulation
